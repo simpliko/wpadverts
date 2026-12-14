@@ -499,14 +499,36 @@ function wpadverts_get_object_value( $object_id, $path ) {
     return $value;
 }
 
+/**
+ * Encodes shortcode brackets in already-escaped block output.
+ *
+ * Dynamic block render callbacks print their output into the post content,
+ * where WordPress runs do_blocks() (the_content priority 9) before
+ * do_shortcode() (priority 11). Any [shortcode] left in the block output is
+ * therefore parsed and executed afterwards. esc_html() and esc_attr() do not
+ * touch "[" or "]", so visitor-supplied values (such as an ad title) could
+ * smuggle a live shortcode onto the page. Encoding the brackets neutralises
+ * them while leaving the text visually unchanged.
+ *
+ * Must be applied AFTER esc_html()/esc_attr()/wp_kses_post(), otherwise the
+ * "&" in the entities would be double encoded.
+ *
+ * @since 2.3.7
+ * @param string $escaped  Already HTML-escaped value
+ * @return string          Value with shortcode brackets encoded
+ */
+function wpadverts_block_no_shortcodes( $escaped ) {
+    return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), (string) $escaped );
+}
+
 function wpadverts_block_escape_object_value( $value, $path ) {
     list( $type ) = explode( "__", $path, 2 );
 
     if( in_array( $type, array( "pattern", "taxonomy" ), true ) ) {
-        return wp_kses_post( $value );
+        return wpadverts_block_no_shortcodes( wp_kses_post( $value ) );
     }
 
-    return esc_html( $value );
+    return wpadverts_block_no_shortcodes( esc_html( $value ) );
 }
 
 

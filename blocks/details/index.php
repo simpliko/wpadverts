@@ -91,6 +91,12 @@ class Adverts_Block_Details {
         $post_content = wp_kses($post_content, wp_kses_allowed_html( 'post' ) );
         $post_content = apply_filters( "adverts_the_content", $post_content );
 
+        // The block output is produced during do_blocks() (the_content priority 9)
+        // and WordPress then runs do_shortcode() (priority 11) over it, so any
+        // shortcode left in the visitor-supplied ad content would be executed.
+        // Neutralise the brackets so the description is shown as plain text.
+        $post_content = wpadverts_block_no_shortcodes( $post_content );
+
         $data_table = apply_filters( "wpadverts/block/details/data-table", array(
             array(
                 "label" => __( "Category", "wpadverts" ),

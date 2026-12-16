@@ -97,7 +97,7 @@
                                 
                                 <div class="atw-relative atw-w-full atw-h-full">
                                     <?php $image = wp_get_attachment_image_src( $attach->ID, $thumb_img_size ); ?>
-                                    <img title="<?php echo esc_attr($attach->post_excerpt ?? $attach->post_title) ?>" draggable="false" src="<?php echo esc_attr( $image[0] ) ?>" class="atw-h-full atw-w-full atw-max-h-full atw-max-w-full atw-object-center <?php echo esc_attr( $thumb_fit ) ?>" alt="" />
+                                    <img title="<?php echo wpadverts_block_no_shortcodes( esc_attr( $attach->post_excerpt ?? $attach->post_title ) ) ?>" draggable="false" src="<?php echo esc_attr( $image[0] ) ?>" class="atw-h-full atw-w-full atw-max-h-full atw-max-w-full atw-object-center <?php echo esc_attr( $thumb_fit ) ?>" alt="" />
                                 </div>
 
                             <?php elseif( $mime == "video"): ?>
@@ -107,7 +107,7 @@
                                 <div class="atw-relative atw-w-full atw-h-full">
 
                                     <?php if($image): ?>
-                                        <img title="<?php echo esc_attr($attach->post_excerpt ?? $attach->post_title) ?>" draggable="false" src="<?php echo esc_attr( $image[0] ) ?>" class="atw-h-full atw-w-full atw-max-h-full atw-max-w-full atw-object-center <?php echo esc_attr( $thumb_fit ) ?>" alt="" />
+                                        <img title="<?php echo wpadverts_block_no_shortcodes( esc_attr( $attach->post_excerpt ?? $attach->post_title ) ) ?>" draggable="false" src="<?php echo esc_attr( $image[0] ) ?>" class="atw-h-full atw-w-full atw-max-h-full atw-max-w-full atw-object-center <?php echo esc_attr( $thumb_fit ) ?>" alt="" />
 
                                         <span class="atw-flex atw-absolute atw-inset-0 atw-w-full atw-h-full atw-items-center">
                                             <span class="far fa-circle-play atw-text-gray-100 atw-text-3xl atw-text-center atw-w-full atw-inline-block"></span>

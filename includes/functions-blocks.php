@@ -539,7 +539,8 @@ function wpadverts_block_escape_object_value( $value, $path ) {
  * innerHTML, so esc_attr() alone is not enough (the browser decodes the
  * attribute back to markup, and esc_attr() does not double encode entities).
  * The value is treated as plain text, HTML-escaped for innerHTML and then
- * escaped again for the attribute.
+ * escaped again for the attribute. Shortcode brackets are encoded as well,
+ * because the gallery block output is parsed for shortcodes.
  *
  * @since 2.3.7
  * @param string $text  Caption or description
@@ -550,7 +551,7 @@ function wpadverts_block_glightbox_attr( $text ) {
     $text = html_entity_decode( (string) $text, ENT_QUOTES | ENT_HTML5, $charset );
     $text = wp_strip_all_tags( $text );
 
-    return htmlspecialchars( htmlspecialchars( $text, ENT_QUOTES, $charset ), ENT_QUOTES, $charset );
+    return wpadverts_block_no_shortcodes( htmlspecialchars( htmlspecialchars( $text, ENT_QUOTES, $charset ), ENT_QUOTES, $charset ) );
 }
 
 function wpadverts_block_tpl_wrap( $post_id, $path, $classes = "") {

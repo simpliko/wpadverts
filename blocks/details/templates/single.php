@@ -21,7 +21,7 @@
             </div>
             <div class="atw-flex atw-flex-col atw-grow atw-justify-center -adverts-single-author-name">
                 <div class="atw-block">
-                    <span class="atw-font-bold atw-text-gray-700 atw-text-xl"><?php echo apply_filters( "adverts_tpl_single_posted_by", esc_html( get_post_meta($post_id, 'adverts_person', true) ), $post_id ) ?></span>
+                    <span class="atw-font-bold atw-text-gray-700 atw-text-xl"><?php echo wpadverts_block_no_shortcodes( apply_filters( "adverts_tpl_single_posted_by", esc_html( get_post_meta($post_id, 'adverts_person', true) ), $post_id ) ) ?></span>
                 </div>
                 <div class="atw-block">
                     <span class="atw-text-gray-500 atw-text-base">
